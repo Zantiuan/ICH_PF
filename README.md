@@ -1,6 +1,6 @@
 # Projection of compound target sets onto an ICH recovery snRNA-seq atlas — analysis code
 
-本仓库为论文**分析代码**，配套稿件：《Cell-type-, module- and regulon-resolved projection of compound target sets with effect-size tiering: a framework demonstrated with Perilla frutescens constituents in the recovering hemorrhagic mouse brain》（当前版本 V21，见 Zenodo 存档，DOI: 10.5281/zenodo.25534991）。
+本仓库为论文**分析代码**，配套稿件：《Cell-type-, module- and regulon-resolved projection of compound target sets with effect-size tiering: a framework demonstrated with Perilla frutescens constituents in the recovering hemorrhagic mouse brain》（当前版本 V22，见 Zenodo 存档，DOI: 10.5281/zenodo.25534991）。
 
 ## 数据来源（均为公开数据，无需随仓库分发）
 
@@ -13,7 +13,8 @@
 ```
 analysis/          核心分析 R 脚本（按编号顺序运行）
 env/               R 环境与依赖包安装脚本（首次复现用）
-doc_generation/    论文 docx 版本演进的 Python 生成脚本（20–35）
+doc_generation/    论文 docx 版本演进的 Python 生成脚本（20–36）
+archive/           从分析对象导出 Zenodo 瘦身归档对象的脚本
 ```
 
 ## 分析流程与脚本对应
@@ -49,7 +50,8 @@ doc_generation/    论文 docx 版本演进的 Python 生成脚本（20–35）
 1. 从 CNGB 获取 CNP0006428 表达矩阵与样本元数据，放入 `data/`；
 2. 按 `analysis/` 中编号顺序运行（03 → 19）；
 3. 数值结果输出至 `results/`，图输出至 `figures/`；
-4. 论文各版本 docx 由 `doc_generation/` 脚本基于前一版本生成（V5 → V20）。
+4. 论文各版本 docx 由 `doc_generation/` 脚本基于前一版本生成（V5 → V22）；
+5. （可选）运行 `archive/export_zenodo_objects.R`，从整合对象导出 Zenodo 存档所需的瘦身对象（元数据、UMAP、pseudobulk、kME、AUCell、谱系指派表）。
 
 ## 引用
 

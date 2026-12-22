@@ -1,23 +1,37 @@
-# Projection of compound target sets onto an ICH recovery snRNA-seq atlas — analysis code
+# ICH recovery snRNA-seq 三重映射 — 分析代码（GitHub）
 
-本仓库为论文**分析代码**，配套稿件：《Cell-type-, module- and regulon-resolved projection of compound target sets with effect-size tiering: a framework demonstrated with Perilla frutescens constituents in the recovering hemorrhagic mouse brain》（当前版本 V22，见 Zenodo 存档，DOI: 10.5281/zenodo.25534991）。
+本仓库是论文的**分析代码**。配套稿件：《Cell-type-, module- and regulon-resolved projection of compound target sets with effect-size tiering: a framework demonstrated with *Perilla frutescens* constituents in the recovering haemorrhagic mouse brain》（当前版本 **V22**）。
+
+## 这个仓库和 Zenodo 怎么分工
+
+论文的可复现材料放在**两个地方**，各管一块、互不重叠：
+
+| | **GitHub（本仓库）** | **Zenodo 存档** |
+| --- | --- | --- |
+| 角色 | **代码库**：持续开发、可更新 | **存档库**：定版冻结、给 DOI |
+| 装什么 | 全部分析脚本、文档生成脚本、环境脚本 | 论文稿 + 图 + 结果表 + 补充材料 + 瘦身分析对象 + 代码快照 |
+| 特点 | 随修订演进，版本靠 git 管理 | 一旦上传即冻结，读者从 Zenodo 一个入口拿到复现所需的一切，不依赖本仓库日后是否改动 |
+
+读者想**跑代码复现**看这里；想**直接拿论文和结果数据**看 Zenodo（DOI: 10.5281/zenodo.25534991）。
+
+## 目录结构（编号即执行/阅读顺序）
+
+```
+01_environment/      R 环境与依赖包安装脚本 —— 首次复现先跑这里，把 R 环境装好
+02_analysis/         核心分析 R 脚本 —— 按文件编号顺序运行（03 → 19），产出结果与图
+03_doc_generation/   论文 docx 版本演进的 Python 生成脚本（编号 20–36），V5 → V22 逐版生成
+04_archive/          从分析对象导出 Zenodo 瘦身归档对象的脚本（论文定稿后运行一次）
+```
+
+一句话记法：**先装环境（01）→ 跑分析（02）→ 生成论文（03）→ 导出存档对象（04）**。
 
 ## 数据来源（均为公开数据，无需随仓库分发）
 
-- **CNP0006428**：公开单核转录组数据集（China National GeneBank），胶原酶诱导小鼠脑出血恢复期模型，72 样本（24 生物学单位 × 3 技术重复）、144,724 核。按 CNGB 数据使用协议下载后放入 `data/`。
+- **CNP0006428**：公开单核转录组数据集（China National GeneBank），胶原酶诱导小鼠脑出血恢复期模型，72 样本（24 生物学单位 × 3 技术重复）、144,724 核。按 CNGB 数据使用协议下载后放入本地 `data/`。
 - **Connectivity Map（clue.io）**：公开数据库，脚本通过其 API 提交双向签名查询作业。
-- 23 个紫苏成分靶基因清单与各步骤参数见脚本头部注释。
+- 23 个紫苏成分靶基因清单与各步骤参数见各脚本头部注释。
 
-## 目录结构
-
-```
-analysis/          核心分析 R 脚本（按编号顺序运行）
-env/               R 环境与依赖包安装脚本（首次复现用）
-doc_generation/    论文 docx 版本演进的 Python 生成脚本（20–36）
-archive/           从分析对象导出 Zenodo 瘦身归档对象的脚本
-```
-
-## 分析流程与脚本对应
+## 分析流程与脚本对应（02_analysis/）
 
 | 步骤 | 脚本 |
 | --- | --- |
@@ -38,20 +52,21 @@ archive/           从分析对象导出 Zenodo 瘦身归档对象的脚本
 | 伪时间 × 损伤天数 Spearman | `17_pseudotime_spearman.R` |
 | CMap 反向匹配与双向签名重做 | `17_cmap_reverse_match.R`、`18_cmap_bidirectional.R`、`18_parse_cmap_results.R`、`19_cmap_perilla_match.R` |
 | 兴奋性/抑制性神经元标记小提琴图（补充） | `18b_neuron_subtype_violin.R` |
+| 图文摘要（Graphical abstract） | `make_graphical_abstract.R` |
 
 ## 环境要求
 
-- R 4.3.3（Windows / Positron）；Python 3（仅 `doc_generation/` 需要，依赖 `python-docx`）
+- R 4.3.3（Windows / Positron）；Python 3（仅 `03_doc_generation/` 需要，依赖 `python-docx`）
 - R 包：Seurat、SeuratObject、SummarizedExperiment、hdWGCNA、SCENIC、RcisTarget、slingshot、ComplexHeatmap、circlize、cubature、dplyr、ggplot2、harmony、httr、irlba、jsonlite、limma、nlme、patchwork、pheatmap、tidyr、tidyverse、Matrix
-- 安装：在 R 中按序运行 `env/` 下脚本（`01_install_r_core.R` → `02m_install_slingshot_bin_verify_hdwgcna.R`）
+- 安装：在 R 中按序运行 `01_environment/` 下脚本（`01_install_r_core.R` → `02m_install_slingshot_bin_verify_hdwgcna.R`）
 
 ## 复现步骤
 
-1. 从 CNGB 获取 CNP0006428 表达矩阵与样本元数据，放入 `data/`；
-2. 按 `analysis/` 中编号顺序运行（03 → 19）；
-3. 数值结果输出至 `results/`，图输出至 `figures/`；
-4. 论文各版本 docx 由 `doc_generation/` 脚本基于前一版本生成（V5 → V22）；
-5. （可选）运行 `archive/export_zenodo_objects.R`，从整合对象导出 Zenodo 存档所需的瘦身对象（元数据、UMAP、pseudobulk、kME、AUCell、谱系指派表）。
+1. **装环境**：运行 `01_environment/` 脚本，装好 R 依赖包；
+2. **备数据**：从 CNGB 获取 CNP0006428 表达矩阵与样本元数据，放入本地 `data/`；
+3. **跑分析**：按 `02_analysis/` 中编号顺序运行（03 → 19），数值结果输出至 `results/`，图输出至 `figures/`；
+4. **生成论文**：`03_doc_generation/` 脚本基于前一版本生成各版 docx（V5 → V22）；
+5. **导出存档对象**（论文定稿后，可选）：运行 `04_archive/export_zenodo_objects.R`，从整合对象导出 Zenodo 存档所需的瘦身对象（元数据、UMAP、pseudobulk、kME、AUCell、谱系指派表）。
 
 ## 引用
 

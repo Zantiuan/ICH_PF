@@ -11,6 +11,9 @@ targets <- c("Nfkb1","Trp53","Bax","Bcl2","Casp3","Casp8","Mapk1","Mapk8","Mapk1
              "Vegfa","Akt1","Mtor","Cdkn1a","Mmp9")
 targets_in_obj <- intersect(targets, rownames(obj))
 tp_order <- c("Navie","D1","D3","D7","D14","D28")
+# Upstream metadata stores the naive baseline as "Navie"; keep the data key unchanged
+# and only relabel the displayed axis/legend to the standard spelling "Naive".
+tp_display <- c(Navie = "Naive", D1 = "D1", D3 = "D3", D7 = "D7", D14 = "D14", D28 = "D28")
 expr_mat <- GetAssayData(obj, assay = "RNA", layer = "data")[targets_in_obj, ]
 cell_ids <- colnames(expr_mat)
 tp_vec <- obj$timepoint[cell_ids]
@@ -37,7 +40,7 @@ for (g in names(gene_groups)) {
   sub <- agg_all_df[genes_g, , drop = FALSE]
   long <- as.data.frame(sub); long$gene <- rownames(long)
   long <- tidyr::pivot_longer(long, cols = tp_order, names_to = "timepoint", values_to = "mean_expr")
-  long$timepoint <- factor(long$timepoint, levels = tp_order)
+  long$timepoint <- factor(long$timepoint, levels = tp_order, labels = tp_display[tp_order])
   p <- ggplot(long, aes(x = timepoint, y = mean_expr, color = gene)) +
     geom_line(linewidth = 0.8) + geom_point(size = 1.6) +
     geom_text(aes(label = gene), vjust = -0.6, size = 2.4, show.legend = FALSE) +

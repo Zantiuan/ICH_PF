@@ -68,6 +68,10 @@
 4. **生成论文**：`03_doc_generation/` 脚本基于前一版本生成各版 docx（V5 → V22）；
 5. **导出存档对象**（论文定稿后，可选）：运行 `04_archive/export_zenodo_objects.R`，从整合对象导出 Zenodo 存档所需的瘦身对象（元数据、UMAP、pseudobulk、kME、AUCell、谱系指派表）。
 
+## 时点标签约定
+
+上游 CNP0006428 注释对象与导出 CSV 中，naive 基线时点的原始标签为 `Navie`（拼写错误）。为保证与已冻结的 Zenodo 记录 `10.5281/zenodo.25680861`（GitHub release `ICH_PF_2`）及全部下游对象匹配，**数据与脚本中的键值 `Navie` 保持不变**；仅在绘图输出层通过 `tp_display` 映射为规范拼写 `Naive`（见 `10_timepoint_dynamics_png.R`、`10_timepoint_target_dynamics.R`、`11_slingshot_figures.R`）。CSBJ 投稿补充材料中的 S1 横轴、S5 图例及四组时序 PDF 已按 `Naive` 重出。
+
 ## 引用
 
 数据：CNP0006428（China National GeneBank）；方法与结果请引用上述论文。

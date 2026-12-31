@@ -73,9 +73,13 @@ cat("已写出 slingshot_skeleton.png\n")
 # ---- 图2: 时间点回投图 ----
 tp_df <- data.frame(UMAP1 = emb[,1], UMAP2 = emb[,2], timepoint = tp_vec)
 tp_order <- c("Navie","D1","D3","D7","D14","D28")
+# Upstream metadata stores the naive baseline as "Navie"; keep the data key unchanged
+# and only relabel the displayed legend to the standard spelling "Naive".
+tp_display <- c(Navie = "Naive", D1 = "D1", D3 = "D3", D7 = "D7", D14 = "D14", D28 = "D28")
 p_tp <- ggplot(tp_df, aes(UMAP1, UMAP2, color = timepoint)) +
   geom_point(size = 0.4, alpha = 0.5) +
   scale_color_manual(values = setNames(c("#999999","#E64B35","#4DBBD5","#00A087","#3C5488","#B392D0"), tp_order),
+                     labels = tp_display,
                      name = "Timepoint") +
   labs(title = "Timepoint projection onto UMAP", x = "UMAP1", y = "UMAP2") +
   theme(plot.title = element_text(face = "bold", size = 11))
